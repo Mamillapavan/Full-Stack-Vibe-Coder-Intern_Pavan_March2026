@@ -1,12 +1,11 @@
 [build]
-  command = "cd frontend && npm install && npm run build"
-  publish = "frontend/dist"
-  functions = "netlify/functions"
-
-[functions]
-  node_bundler = "esbuild"
+  base = "frontend"
+  command = "npm run build"
+  publish = "dist"
+  functions = "../netlify/functions"
 
 [dev]
+  framework = "#custom"
   command = "cd frontend && npm run dev"
   targetPort = 5173
   publish = "frontend/dist"
